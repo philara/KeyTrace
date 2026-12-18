@@ -3,7 +3,7 @@
 # GPU:      pip install torch --index-url https://download.pytorch.org/whl/cu121
 #           (install the CUDA wheel first, then the rest of this file)
 torch==2.13.0
-numpy==2.5.2
+numpy==2.5.5
 orjson==3.12.0
 huggingface_hub==1.28.0
 tqdm==4.70.0
