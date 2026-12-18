@@ -1,8 +1,8 @@
 # Compose Keyboard ProGuard Rules
 
 # Keep Android component entry points declared in AndroidManifest.xml
--keep class io.github.xxparthparekhxx.composekeyboard.service.ComposeInputMethodService { *; }
--keep class io.github.xxparthparekhxx.composekeyboard.MainActivity { *; }
+-keep class com.keytrace.service.ComposeInputMethodService { *; }
+-keep class com.keytrace.MainActivity { *; }
 
 # Keep Parcelable implementations
 -keep class * implements android.os.Parcelable {
@@ -17,8 +17,8 @@
 }
 
 # Keep project data models and enums
--keep enum io.github.xxparthparekhxx.composekeyboard.** { *; }
--keep class io.github.xxparthparekhxx.composekeyboard.data.** { *; }
+-keep enum com.keytrace.** { *; }
+-keep class com.keytrace.data.** { *; }
 
 # Keep whisper.cpp JNI bindings. The Maven coordinate is dev.ffmpegkit-maintained,
 # but the Java package inside the AAR is dev.ffmpegkit.whisper (verified against
