@@ -4,7 +4,7 @@
      onCreateInlineSuggestionsRequest / onInlineSuggestionsResponse. -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:settingsActivity="io.github.xxparthparekhxx.composekeyboard.MainActivity"
+    android:settingsActivity="com.keytrace.MainActivity"
     android:supportsSwitchingToNextInputMethod="true"
     android:supportsInlineSuggestions="true"
     tools:targetApi="30">
