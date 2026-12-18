@@ -163,8 +163,10 @@ android {
     // versionCode-override API, plus a universal fallback with the lowest code.
     splits {
         abi {
-            isEnable = false
-            isUniversalApk = true
+            isEnable = true
+            reset()
+            include("armeabi-v7a", "x86_64", "arm64-v8a")
+            isUniversalApk = false
         }
     }
 
@@ -225,5 +227,29 @@ base {
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+// Per-ABI version codes for the split APKs. Play and F-Droid both reject
+// multi-APK releases with duplicate version codes, so every ABI gets its own:
+// base*1000 + 1 (armeabi-v7a), +2 (x86_64), +3 (arm64-v8a — highest, so
+// capable devices prefer it). The base follows defaultConfig's versionCode.
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.outputs.forEach { output ->
+            val abi = output.filters
+                .firstOrNull {
+                    it.filterType == com.android.build.api.variant.FilterConfiguration.FilterType.ABI
+                }
+                ?.identifier
+            val bump = when (abi) {
+                "armeabi-v7a" -> 1
+                "x86_64" -> 2
+                "arm64-v8a" -> 3
+                else -> 0
+            }
+            val base = output.versionCode.orNull ?: 5
+            output.versionCode.set(base * 1000 + bump)
+        }
     }
 }

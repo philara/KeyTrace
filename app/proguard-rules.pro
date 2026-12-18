@@ -20,11 +20,8 @@
 -keep enum com.keytrace.** { *; }
 -keep class com.keytrace.data.** { *; }
 
-# Keep whisper.cpp JNI bindings. The Maven coordinate is dev.ffmpegkit-maintained,
-# but the Java package inside the AAR is dev.ffmpegkit.whisper (verified against
 # whisper-android-1.0.0.aar). The library also ships consumer rules keeping
 # WhisperJNI + native methods, so this is belt-and-braces.
--keep class dev.ffmpegkit.whisper.** { *; }
 
 # EmojiCompat.init(Context) is invoked reflectively by EmojiCatalog.maybeInitEmojiCompat.
 # emoji2 ships no consumer rules, so R8 may strip or rename it in a release build;
@@ -42,3 +39,6 @@
 -keepattributes Signature
 -keepattributes InnerClasses
 -keepattributes EnclosingMethod
+# Keep sherpa-onnx JNI bindings: native code calls into these classes
+# by name, which R8 cannot see from bytecode alone.
+-keep class com.k2fsa.sherpa.onnx.** { *; }
