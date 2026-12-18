@@ -4,7 +4,7 @@
 #           (install the CUDA wheel first, then the rest of this file)
 torch==2.13.0
 numpy==2.5.2
-orjson==3.12.0
+orjson==3.13.0
 huggingface_hub==1.28.0
 tqdm==4.70.0
 optuna==4.9.0  # tools/tune_scoring.py
