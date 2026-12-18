@@ -274,7 +274,7 @@
     <string name="set_emoji_size_desc">Emoji en la cuadrícula por categorías.</string>
     <string name="set_about">Acerca de</string>
     <string name="set_about_version">KeyTrace %1$s</string>
-    <string name="set_about_body">Un IME en Compose con deslizamiento neuronal, portapapeles y temas. Los cambios aplican al abrir el teclado.</string>
+    <string name="set_about_body">Un IME KeyTrace con deslizamiento neuronal, portapapeles y temas. Los cambios aplican al abrir el teclado.</string>
     <string name="set_voice">Dictado por voz</string>
     <string name="set_voice_unsupported">Whisper Tiny no se puede cargar en este dispositivo.</string>
     <string name="set_voice_ready">Listo. Toca el micrófono del teclado para dictar en inglés, en local.</string>
