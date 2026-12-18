@@ -21,9 +21,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -51,10 +51,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.keytrace.R
+import com.keytrace.input.voice.SpeechAbi
+import com.keytrace.input.voice.SpeechModelState
+import com.keytrace.input.voice.SpeechModelStore
 import com.keytrace.input.voice.VoiceInputController
-import com.keytrace.input.voice.WhisperAbi
-import com.keytrace.input.voice.WhisperModelState
-import com.keytrace.input.voice.WhisperModelStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -64,9 +64,9 @@ internal data class VoiceStatus(
     /** null while the native-library probe is still running off the main thread. */
     val supported: Boolean?,
     val hasMic: Boolean,
-    val model: WhisperModelState
+    val model: SpeechModelState
 ) {
-    val ready: Boolean get() = supported == true && hasMic && model is WhisperModelState.Ready
+    val ready: Boolean get() = supported == true && hasMic && model is SpeechModelState.Ready
 }
 
 /**
@@ -76,7 +76,7 @@ internal data class VoiceStatus(
 @Composable
 internal fun rememberVoiceStatus(): VoiceStatus {
     val context = LocalContext.current
-    val store = remember { WhisperModelStore.getInstance(context) }
+    val store = remember { SpeechModelStore.getInstance(context) }
     val modelState by store.state.collectAsState()
     var hasMic by remember { mutableStateOf(hasMicPermission(context)) }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -90,11 +90,11 @@ internal fun rememberVoiceStatus(): VoiceStatus {
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    // Probe the native library off the main thread: WhisperAbi.isSupported()
+    // Probe the native library off the main thread: SpeechAbi.isSupported()
     // does a blocking dlopen that must not run during composition. Show nothing
     // voice-specific until the result is known.
     val supported by produceState<Boolean?>(initialValue = null) {
-        value = withContext(Dispatchers.IO) { WhisperAbi.isSupported() }
+        value = withContext(Dispatchers.IO) { SpeechAbi.isSupported() }
     }
     return VoiceStatus(
         supported = supported,
@@ -111,11 +111,11 @@ private fun hasMicPermission(context: Context): Boolean =
 @Composable
 fun VoiceSetupScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val store = remember { WhisperModelStore.getInstance(context) }
+    val store = remember { SpeechModelStore.getInstance(context) }
     val scope = rememberCoroutineScope()
     val status = rememberVoiceStatus()
     // The native-library probe runs off the main thread; until it is known
-    // whether this device supports Whisper, show nothing voice-specific.
+    // whether this device supports the speech engine, show nothing voice-specific.
     val supported = status.supported ?: return Unit
     val activity = LocalActivity.current
     // What earlier requests showed. Before the first request the rationale
@@ -153,6 +153,17 @@ fun VoiceSetupScreen(modifier: Modifier = Modifier) {
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         update(memory.afterRequest(granted, shouldShowMicRationale(activity)))
+    }
+    // The system file picker: the user selects the four model files
+    // (encoder, decoder, joiner, tokens) they downloaded themselves.
+    // KeyTrace holds no INTERNET permission, so importing files is the only
+    // way a speech model can ever arrive.
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris ->
+        if (uris.isNotEmpty()) {
+            VoiceInputController.getInstance(context).importModels(uris)
+        }
     }
     val hasMic = status.hasMic
     val ready = status.ready
@@ -243,9 +254,8 @@ fun VoiceSetupScreen(modifier: Modifier = Modifier) {
                 SettingsGroup(title = stringResource(R.string.set_voice_step_model)) {
                     ModelStepTile(
                         model = status.model,
-                        isMetered = remember(status.model) { store.isActiveNetworkMetered() },
-                        onDownload = { VoiceInputController.getInstance(context).downloadModel() },
-                        onCancel = { store.cancelDownload() },
+                        onImport = { importLauncher.launch(arrayOf("*/*")) },
+                        onCancel = { store.cancelImport() },
                         onDelete = { scope.launch { store.delete() } }
                     )
                 }
@@ -256,15 +266,14 @@ fun VoiceSetupScreen(modifier: Modifier = Modifier) {
 
 @Composable
 private fun ModelStepTile(
-    model: WhisperModelState,
-    isMetered: Boolean,
-    onDownload: () -> Unit,
+    model: SpeechModelState,
+    onImport: () -> Unit,
     onCancel: () -> Unit,
     onDelete: () -> Unit
 ) {
     when (model) {
-        is WhisperModelState.Ready -> SetupStepTile(
-            icon = Icons.Default.CloudDownload,
+        is SpeechModelState.Ready -> SetupStepTile(
+            icon = Icons.Default.UploadFile,
             title = stringResource(R.string.set_model_title),
             body = stringResource(R.string.set_model_installed),
             done = true,
@@ -274,10 +283,10 @@ private fun ModelStepTile(
                 }
             }
         )
-        is WhisperModelState.Downloading -> SetupStepTile(
-            icon = Icons.Default.CloudDownload,
-            title = stringResource(R.string.voice_downloading_title),
-            body = stringResource(R.string.voice_downloading_body, (model.fraction * 100).toInt()),
+        is SpeechModelState.Importing -> SetupStepTile(
+            icon = Icons.Default.UploadFile,
+            title = stringResource(R.string.voice_importing_title),
+            body = stringResource(R.string.voice_importing_body, (model.fraction * 100).toInt()),
             done = false,
             extra = {
                 LinearProgressIndicator(
@@ -291,16 +300,12 @@ private fun ModelStepTile(
                 }
             }
         )
-        is WhisperModelState.Missing, is WhisperModelState.Failed -> SetupStepTile(
-            icon = Icons.Default.CloudDownload,
-            title = stringResource(R.string.voice_download_title),
-            body = if (isMetered) {
-                stringResource(R.string.voice_download_body_metered)
-            } else {
-                stringResource(R.string.voice_download_body)
-            },
+        is SpeechModelState.Missing, is SpeechModelState.Failed -> SetupStepTile(
+            icon = Icons.Default.UploadFile,
+            title = stringResource(R.string.voice_import_title),
+            body = stringResource(R.string.voice_import_body),
             done = false,
-            extra = if (model is WhisperModelState.Failed) {
+            extra = if (model is SpeechModelState.Failed) {
                 {
                     Text(
                         text = stringResource(model.messageRes),
@@ -312,8 +317,8 @@ private fun ModelStepTile(
                 null
             },
             action = {
-                Button(onClick = onDownload) {
-                    Text(stringResource(R.string.voice_download_action))
+                Button(onClick = onImport) {
+                    Text(stringResource(R.string.voice_import_action))
                 }
             }
         )

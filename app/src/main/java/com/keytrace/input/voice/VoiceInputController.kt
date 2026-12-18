@@ -3,6 +3,7 @@ package com.keytrace.input.voice
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
@@ -26,7 +27,9 @@ sealed class VoiceUiState {
     data object UnsupportedDevice : VoiceUiState()
     data object NeedPermission : VoiceUiState()
     data object NeedModel : VoiceUiState()
-    data class Downloading(val fraction: Float) : VoiceUiState()
+
+    /** Copying the user-picked model files into app storage. */
+    data class Importing(val fraction: Float) : VoiceUiState()
     data object Idle : VoiceUiState()
     data class Recording(val elapsedMs: Long) : VoiceUiState()
     data object Transcribing : VoiceUiState()
@@ -36,9 +39,9 @@ sealed class VoiceUiState {
 }
 
 /**
- * How long the loaded model may sit unused before its ~77 MB are handed back.
- * Two minutes covers a pause mid-sentence; after that the weights reload in
- * about a second.
+ * How long the loaded model may sit unused before its native memory is
+ * handed back. Two minutes covers a pause mid-sentence; after that the
+ * weights reload in a few seconds.
  */
 internal const val MODEL_IDLE_RELEASE_MS: Long = 2 * 60 * 1000L
 
@@ -54,20 +57,20 @@ internal class VoiceThreads(
 
 /** Everything the controller takes from the platform; faked in JVM tests. */
 internal class VoiceDeps(
-    val store: WhisperModelStore,
+    val store: SpeechModelStore,
     val engine: VoiceEngine,
     val newRecorder: () -> RecorderSession,
     val audioFocus: AudioFocus,
     val threads: VoiceThreads = VoiceThreads(),
     val idleReleaseMs: Long = MODEL_IDLE_RELEASE_MS,
-    val isSupported: () -> Boolean = { WhisperAbi.isSupported() }
+    val isSupported: () -> Boolean = { SpeechAbi.isSupported() }
 ) {
     companion object {
         fun forContext(context: Context): VoiceDeps {
-            val store = WhisperModelStore.getInstance(context)
+            val store = SpeechModelStore.getInstance(context)
             return VoiceDeps(
                 store = store,
-                engine = WhisperCppEngine(context, store.modelFile().absolutePath),
+                engine = SherpaOnnxEngine(store.modelDir()),
                 newRecorder = { VoiceRecorder(context.cacheDir) },
                 audioFocus = VoiceAudioFocus(context)
             )
@@ -124,11 +127,11 @@ class VoiceInputController internal constructor(
     private var onText: ((String) -> Unit)? = null
 
     init {
-        // Deleting or replacing the model file must also drop the loaded copy;
-        // otherwise the weights outlive their file for the whole process.
+        // Deleting or replacing the model files must also drop the loaded copy;
+        // otherwise the weights outlive their files for the whole process.
         scope.launch {
             deps.store.state.collect { model ->
-                if (model !is WhisperModelState.Ready) releaseModel()
+                if (model !is SpeechModelState.Ready) releaseModel()
             }
         }
     }
@@ -137,7 +140,7 @@ class VoiceInputController internal constructor(
         val current = _state.value
         if (current is VoiceUiState.Recording ||
             current is VoiceUiState.Transcribing ||
-            current is VoiceUiState.Downloading
+            current is VoiceUiState.Importing
         ) {
             return
         }
@@ -179,33 +182,37 @@ class VoiceInputController internal constructor(
             else -> VoiceUiState.Idle
         }
 
-    fun downloadModel() {
+    /**
+     * Copies the model files the user picked with the system file picker into
+     * app storage. KeyTrace has no INTERNET permission, so this is the only
+     * way a speech model ever arrives.
+     */
+    fun importModels(uris: List<Uri>) {
         if (!deps.isSupported()) {
             _state.value = VoiceUiState.UnsupportedDevice
             return
         }
+        if (uris.isEmpty()) return
         scope.launch {
-            _state.value = VoiceUiState.Downloading(0f)
+            _state.value = VoiceUiState.Importing(0f)
             val collectJob = launch {
                 deps.store.state.collect { modelState ->
-                    if (modelState is WhisperModelState.Downloading) {
-                        _state.value = VoiceUiState.Downloading(modelState.fraction)
+                    if (modelState is SpeechModelState.Importing) {
+                        _state.value = VoiceUiState.Importing(modelState.fraction)
                     }
                 }
             }
             try {
-                deps.store.download()
+                deps.store.importModel(uris)
                 _state.value = if (deps.store.isReady()) {
                     VoiceUiState.Idle
                 } else {
-                    val failed = deps.store.state.value as? WhisperModelState.Failed
-                    VoiceUiState.Failed(failed?.messageRes ?: R.string.voice_download_failed)
+                    val failed = deps.store.state.value as? SpeechModelState.Failed
+                    VoiceUiState.Failed(failed?.messageRes ?: R.string.model_import_failed)
                 }
             } catch (e: CancellationException) {
-                // User cancelled: back to the pre-download prompt, whatever
-                // stateFromSupported says for the current supported/mic/model
-                // situation — never a bare Idle record button while the model
-                // is still missing (R2-L6).
+                // User cancelled: back to the pre-import prompt, never a bare
+                // Idle record button while the model is still missing (R2-L6).
                 _state.value = stateFromSupported(deps.isSupported())
                 throw e
             } finally {
@@ -214,13 +221,10 @@ class VoiceInputController internal constructor(
         }
     }
 
-    /** Cancels an in-flight model download; a no-op otherwise. */
-    fun cancelModelDownload() {
-        deps.store.cancelDownload()
+    /** Cancels an in-flight model import; a no-op otherwise. */
+    fun cancelModelImport() {
+        deps.store.cancelImport()
     }
-
-    /** True when a download now would go over a metered connection. */
-    fun isMeteredDownload(): Boolean = deps.store.isActiveNetworkMetered()
 
     fun startRecording(onText: (String) -> Unit) {
         if (recordJob?.isActive == true) return
@@ -307,7 +311,7 @@ class VoiceInputController internal constructor(
                     return@launch
                 }
                 if (!rec.hasSpeech()) {
-                    // Silence or room noise: Whisper would answer with a
+                    // Silence or room noise: the model would answer with a
                     // sentence the user never said.
                     _state.value = VoiceUiState.Failed(R.string.voice_no_speech)
                     return@launch
@@ -396,9 +400,9 @@ class VoiceInputController internal constructor(
 
     /**
      * Frees the loaded model unless a recording or a transcription is using
-     * it. The service's onTrimMemory calls this: the weights reload in about a
-     * second, but cost ~77 MB while an idle keyboard process sits in the
-     * background.
+     * it. The service's onTrimMemory calls this: the weights reload in a few
+     * seconds, but cost hundreds of MB while an idle keyboard process sits
+     * in the background.
      */
     fun trimMemory() {
         val current = _state.value

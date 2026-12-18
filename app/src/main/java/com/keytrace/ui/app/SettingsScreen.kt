@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.sp
 import com.keytrace.R
 import com.keytrace.data.KeyboardPreferences
 import com.keytrace.data.KeyboardSettings
-import com.keytrace.input.voice.WhisperModelState
+import com.keytrace.input.voice.SpeechModelState
 import com.keytrace.theme.getKeyboardColors
 import kotlin.math.roundToInt
 
@@ -172,7 +172,7 @@ fun SettingsScreen(
 @Composable
 private fun VoiceStatus.summary(): String = when {
     supported != true -> stringResource(R.string.set_voice_summary_unsupported)
-    model is WhisperModelState.Downloading ->
+    model is SpeechModelState.Importing ->
         stringResource(R.string.set_downloading, (model.fraction * 100).toInt())
     ready -> stringResource(R.string.set_voice_summary_ready)
     else -> stringResource(R.string.set_voice_summary_setup)

@@ -1,5 +1,6 @@
 package com.keytrace.ui.keyboard
 
+import android.content.Intent
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.keytrace.MainActivity
 import com.keytrace.R
 import com.keytrace.input.voice.VoiceInputController
 import com.keytrace.input.voice.VoiceUiState
@@ -148,28 +150,28 @@ fun VoiceInputView(
                     )
                 }
                 VoiceUiState.NeedModel -> {
-                    val metered = remember { controller.isMeteredDownload() }
+                    // KeyTrace has no INTERNET permission: the model can only
+                    // arrive by importing files in the companion app.
                     StatusCopy(
-                        title = stringResource(R.string.voice_download_title),
-                        body = if (metered) {
-                            stringResource(R.string.voice_download_body_metered)
-                        } else {
-                            stringResource(R.string.voice_download_body)
-                        }
+                        title = stringResource(R.string.voice_need_model_title),
+                        body = stringResource(R.string.voice_need_model_body)
                     )
                     Spacer(modifier = Modifier.height(14.dp))
                     ActionChip(
-                        label = stringResource(R.string.voice_download_action),
+                        label = stringResource(R.string.voice_open_app),
                         onClick = {
                             triggerHaptic()
-                            controller.downloadModel()
+                            val intent = Intent(context, MainActivity::class.java)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            context.startActivity(intent)
+                            onClose()
                         }
                     )
                 }
-                is VoiceUiState.Downloading -> {
+                is VoiceUiState.Importing -> {
                     StatusCopy(
-                        title = stringResource(R.string.voice_downloading_title),
-                        body = stringResource(R.string.voice_downloading_body, (ui.fraction * 100).toInt())
+                        title = stringResource(R.string.voice_importing_title),
+                        body = stringResource(R.string.voice_importing_body, (ui.fraction * 100).toInt())
                     )
                     Spacer(modifier = Modifier.height(14.dp))
                     LinearProgressIndicator(
@@ -186,7 +188,7 @@ fun VoiceInputView(
                         label = stringResource(R.string.action_cancel),
                         onClick = {
                             triggerHaptic()
-                            controller.cancelModelDownload()
+                            controller.cancelModelImport()
                         }
                     )
                 }

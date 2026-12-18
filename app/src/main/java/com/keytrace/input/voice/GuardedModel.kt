@@ -12,7 +12,7 @@ import kotlinx.coroutines.sync.withLock
  * coroutine happened to be running.
  */
 internal class NativeLibraryException(cause: LinkageError) :
-    Exception("Whisper native library unavailable", cause)
+    Exception("Speech native library unavailable", cause)
 
 /**
  * A lazily loaded native resource whose every use, load and free is

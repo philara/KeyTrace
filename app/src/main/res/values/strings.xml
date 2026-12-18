@@ -39,21 +39,19 @@
     <string name="voice_title">Voice typing</string>
     <string name="desc_close">Close</string>
     <string name="voice_unsupported_title">Voice typing isn’t available</string>
-    <string name="voice_unsupported_body">This device can’t load Whisper Tiny’s speech engine, so dictation is turned off here.</string>
+    <string name="voice_unsupported_body">This device cannot load the speech engine, so dictation is turned off here.</string>
     <string name="voice_permission_title">Microphone access</string>
     <string name="voice_permission_body">Android only grants the mic from the companion app, not from the keyboard overlay.</string>
     <string name="voice_allow_mic">Allow microphone</string>
     <string name="voice_settings_action">Open app settings</string>
     <string name="voice_permission_denied_body">If Android no longer shows the permission prompt, open this app’s settings to grant microphone access.</string>
-    <string name="voice_download_title">Download Whisper Tiny</string>
     <string name="voice_download_body">On-device English speech recognition. About 77 MB, stored only on this phone.</string>
     <string name="voice_download_body_metered">On-device English speech recognition. About 77 MB, stored only on this phone. You appear to be on mobile data — this download will count against it.</string>
     <string name="voice_download_action">Download model</string>
-    <string name="voice_downloading_title">Downloading Whisper Tiny</string>
     <string name="voice_downloading_body">%1$d%% · about 77 MB · stays on device after this</string>
     <string name="action_cancel">Cancel</string>
     <string name="voice_tap_to_dictate">Tap to dictate</string>
-    <string name="voice_engine_line">Whisper Tiny · English · on-device</string>
+    <string name="voice_engine_line">Parakeet · on-device</string>
     <string name="voice_tap_to_stop">Tap to stop</string>
     <string name="voice_transcribing">Transcribing…</string>
     <string name="voice_failed_title">Couldn\'t transcribe</string>
@@ -69,8 +67,7 @@
     <string name="voice_download_failed">Download failed</string>
 
     <!-- Model store errors (resource IDs, resolved by the UI) -->
-    <string name="model_download_failed_generic">Could not download Whisper Tiny</string>
-    <string name="model_no_space">Not enough free space — Whisper Tiny needs about 77 MB.</string>
+    <string name="model_no_space">Not enough free space — the speech model needs about 700 MB.</string>
     <string name="model_download_http">Download failed — the server returned an error. Try again later.</string>
     <string name="model_download_incomplete">Downloaded file was incomplete</string>
     <string name="model_integrity_failed">Model file failed integrity check — deleted, please retry</string>
@@ -245,8 +242,8 @@
     <string name="tip_longpress_body">Hold a key to pick accents, symbols, and numbers.</string>
     <string name="tip_space_title">Drag the spacebar</string>
     <string name="tip_space_body">Slide left or right on space to move the cursor.</string>
-    <string name="tip_dictate_title">Dictate with Whisper Tiny</string>
-    <string name="tip_dictate_body">Tap the mic in the header. Speech is transcribed on-device in English.</string>
+    <string name="tip_dictate_title">Dictate with Parakeet</string>
+    <string name="tip_dictate_body">Tap the mic in the header. Speech is transcribed on-device.</string>
     <string name="tip_themes_title">Themes &amp; clipboard</string>
     <string name="tip_themes_body">Open the keyboard header for emoji, clipboard, and quick settings.</string>
     <string name="home_ready">Keyboard is ready</string>
@@ -295,13 +292,12 @@
     <string name="set_about_version">KeyTrace %1$s</string>
     <string name="set_about_body">A KeyTrace IME with neural swipe typing, clipboard history, and custom themes. Changes here apply the next time the keyboard opens.</string>
     <string name="set_voice">Voice typing</string>
-    <string name="set_voice_unsupported">Whisper Tiny needs a 64-bit ARM phone (arm64-v8a).</string>
-    <string name="set_voice_ready">Ready. Tap the mic on the keyboard to dictate in English, on-device.</string>
-    <string name="set_voice_intro">On-device speech recognition with Whisper Tiny (~77 MB). Nothing is sent to a server.</string>
+    <string name="set_voice_unsupported">Speech recognition needs a 64-bit ARM phone (arm64-v8a).</string>
+    <string name="set_voice_ready">Ready. Tap the mic on the keyboard to dictate, on-device.</string>
+    <string name="set_voice_intro">On-device speech recognition with Parakeet. Import the model files once; nothing is sent to a server.</string>
     <string name="set_mic_allowed">Allowed</string>
-    <string name="set_downloading">Downloading model %1$d%%</string>
-    <string name="set_model_title">Whisper Tiny model</string>
-    <string name="set_model_installed">Installed (~77 MB)</string>
+    <string name="set_downloading">Importing model %1$d%%</string>
+    <string name="set_model_installed">Installed</string>
     <string name="size_small">Small</string>
     <string name="size_normal">Normal</string>
     <string name="size_large">Large</string>
@@ -389,4 +385,16 @@
     <string name="color_current">Current</string>
     <string name="color_new">New</string>
     <string name="swatch_selected">%1$s, selected</string>
+    <string name="model_import_failed">Could not import the speech model</string>
+    <string name="model_import_missing">Select all four model files: encoder, decoder, joiner and tokens</string>
+    <string name="model_import_incomplete">Imported files were incomplete</string>
+    <string name="voice_need_model_title">Speech model needed</string>
+    <string name="voice_need_model_body">Import the Parakeet model files once in the KeyTrace app. About 650 MB, stored only on this phone.</string>
+    <string name="voice_open_app">Open KeyTrace</string>
+    <string name="voice_importing_title">Importing speech model</string>
+    <string name="voice_importing_body">%1$d%% · copying into KeyTrace</string>
+    <string name="voice_import_title">Import speech model</string>
+    <string name="voice_import_body">Download the Parakeet model files (encoder, decoder, joiner, tokens), then select them here. KeyTrace itself downloads nothing; the files stay on this phone.</string>
+    <string name="voice_import_action">Choose model files</string>
+    <string name="set_model_title">Speech model</string>
 </resources>
