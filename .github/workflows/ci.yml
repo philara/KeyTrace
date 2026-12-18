@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+# Cancel superseded runs on the same branch: a force-push should not leave two
+# full Android builds racing.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # gradle/actions/wrapper-validation@v6
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run Unit Tests & Lint
+        run: ./gradlew testDebugUnitTest lintDebug lintVitalRelease
+
+      - name: Upload test & lint reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact@v7
+        with:
+          name: unit-test-reports
+          path: |
+            app/build/reports/tests/
+            app/build/reports/lint-results-*.html
+            app/build/test-results/testDebugUnitTest/
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+          cache-dependency-path: ml/requirements.txt
+
+      # Order matters. torch MUST come first, from the CPU index: the default
+      # PyPI linux wheel is the CUDA build (~2.5 GB of bundled nvidia libs) and
+      # blows the runner's disk. The second install then sees torch==2.13.0 (the
+      # +cpu build satisfies it) already installed and skips it -- which only
+      # holds because --upgrade is NOT passed here. Do not add it.
+      - name: Install CPU torch
+        run: pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.13.0"
+
+      - name: Install remaining ML dependencies
+        run: pip install -r ml/requirements.txt
+
+      - name: Lint Python tooling with ruff
+        run: ruff check --config ml/pyproject.toml ml tools
+
+      - name: Run ML tests
+        run: python -m pytest tests/
+        working-directory: ml
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [unit, python, instrumented]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # The release block signs with keystore.properties when present and
+      # silently ships unsigned APKs when absent. CI must exercise the signing
+      # path, so mint an throwaway keystore here (never committed).
+      - name: Create throwaway release keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore app/ci-release.keystore \
+            -alias ci -keyalg RSA -keysize 2048 -validity 7 \
+            -storepass android -keypass android \
+            -dname "CN=CI, OU=CI, O=CI, L=CI, ST=CI, C=US"
+          cat > keystore.properties <<'EOF'
+          storeFile=app/ci-release.keystore
+          storePassword=android
+          keyAlias=ci
+          keyPassword=android
+          EOF
+
+      - name: Build Debug & Release APKs
+        run: ./gradlew assembleDebug assembleRelease
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact@v7
+        with:
+          name: apks
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
+
+  # On-device Compose UI tests (MainActivitySmokeTest and anything added under
+  # app/src/androidTest). Emulator-based, so it runs separately from the unit
+  # gate above.
+  instrumented:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # gradle/actions/wrapper-validation@v6
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run instrumented tests on emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # reactivecircus/android-emulator-runner@v2
+        with:
+          # API 30+ IME paths (e.g. inline autofill suggestions) must be
+          # exercised; API 29 can never reach them.
+          api-level: 34
+          target: default
+          arch: x86_64
+          script: chmod +x gradlew && ./gradlew connectedCheck
+
+      - name: Upload instrumented test reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact@v7
+        with:
+          name: instrumented-test-reports
+          path: |
+            app/build/reports/androidTests/connected/
+            app/build/outputs/androidTest-results/connected/

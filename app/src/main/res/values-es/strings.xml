@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KeyTrace</string>
+    <string name="ime_name">KeyTrace</string>
+    <string name="subtype_en_us">Inglés (EE. UU.)</string>
+
+    <string name="nav_home">Inicio</string>
+    <string name="nav_themes">Temas</string>
+    <string name="nav_clipboard">Portapapeles</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="title_home">KeyTrace</string>
+    <string name="title_themes">Temas</string>
+    <string name="title_clipboard">Portapapeles</string>
+    <string name="title_settings">Ajustes</string>
+    <string name="copied_to_clipboard">Copiado al portapapeles</string>
+
+    <string name="desc_numpad">Teclado numérico</string>
+    <string name="desc_emoji">Emoji</string>
+    <string name="desc_voice_typing">Dictado por voz</string>
+    <string name="desc_clipboard_history">Historial del portapapeles</string>
+    <string name="desc_choose_theme">Elegir tema</string>
+    <string name="desc_settings">Ajustes</string>
+
+    <string name="desc_suggestion">Sugerencia: %1$s</string>
+    <string name="suggestion_forgotten">Se eliminó «%1$s» de las sugerencias</string>
+    <string name="suggestion_removed">Se eliminó «%1$s»</string>
+    <string name="action_undo">Deshacer</string>
+
+    <string name="voice_title">Dictado por voz</string>
+    <string name="desc_close">Cerrar</string>
+    <string name="voice_unsupported_title">El dictado por voz no está disponible</string>
+    <string name="voice_unsupported_body">Este dispositivo no puede cargar el motor de voz de Whisper Tiny, así que el dictado está desactivado.</string>
+    <string name="voice_permission_title">Acceso al micrófono</string>
+    <string name="voice_permission_body">Android solo concede el micrófono desde la app complementaria, no desde el teclado.</string>
+    <string name="voice_allow_mic">Permitir micrófono</string>
+    <string name="voice_settings_action">Abrir ajustes de la app</string>
+    <string name="voice_permission_denied_body">Si Android ya no muestra la solicitud de permiso, abre los ajustes de esta app para conceder el acceso al micrófono.</string>
+    <string name="voice_download_title">Descargar Whisper Tiny</string>
+    <string name="voice_download_body">Reconocimiento de voz en inglés en el dispositivo. Unos 77 MB, solo en este teléfono.</string>
+    <string name="voice_download_body_metered">Reconocimiento de voz en inglés en el dispositivo. Unos 77 MB, solo en este teléfono. Parece que usas datos móviles: esta descarga los consumirá.</string>
+    <string name="voice_download_action">Descargar modelo</string>
+    <string name="voice_downloading_title">Descargando Whisper Tiny</string>
+    <string name="voice_downloading_body">%1$d%% · unos 77 MB · se queda en el dispositivo</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="voice_tap_to_dictate">Toca para dictar</string>
+    <string name="voice_engine_line">Whisper Tiny · Inglés · en el dispositivo</string>
+    <string name="voice_tap_to_stop">Toca para detener</string>
+    <string name="voice_transcribing">Transcribiendo…</string>
+    <string name="voice_failed_title">No se pudo transcribir</string>
+    <string name="voice_try_again">Reintentar</string>
+    <string name="desc_stop_recording">Detener grabación</string>
+    <string name="desc_start_recording">Iniciar grabación</string>
+    <string name="voice_too_short">Fue muy corto: habla un poco más.</string>
+    <string name="voice_no_speech">No se oyó ninguna voz: inténtalo en un lugar más silencioso.</string>
+    <string name="voice_empty_result">No entendí nada. Inténtalo de nuevo.</string>
+    <string name="voice_record_failed">No se pudo grabar audio</string>
+    <string name="voice_transcribe_failed">Falló la transcripción</string>
+    <string name="voice_native_unavailable">El reconocimiento de voz no está disponible en este dispositivo.</string>
+    <string name="voice_download_failed">Falló la descarga</string>
+
+    <string name="model_download_failed_generic">No se pudo descargar Whisper Tiny</string>
+    <string name="model_no_space">No hay espacio libre suficiente: Whisper Tiny necesita unos 77 MB.</string>
+    <string name="model_download_http">Falló la descarga: el servidor devolvió un error. Inténtalo más tarde.</string>
+    <string name="model_download_incomplete">El archivo descargado estaba incompleto</string>
+    <string name="model_integrity_failed">El modelo no pasó la verificación: eliminado, reinténtalo</string>
+
+    <string name="quick_settings">Ajustes rápidos</string>
+    <string name="action_done">Listo</string>
+    <string name="qs_height">Altura del teclado</string>
+    <string name="qs_font_size">Tamaño de letra</string>
+    <string name="qs_emoji_size">Tamaño de emoji</string>
+    <string name="qs_glide">Escritura por deslizamiento</string>
+    <string name="qs_glide_desc">Desliza entre letras con decodificador neuronal</string>
+    <string name="qs_number_row">Fila de números</string>
+    <string name="qs_number_row_desc">Muestra 1-0 fijos sobre las letras</string>
+    <string name="qs_haptic">Vibración háptica</string>
+    <string name="qs_haptic_desc">Vibra levemente al pulsar y al completar gestos</string>
+    <string name="qs_sounds">Sonidos de teclas</string>
+    <string name="qs_sounds_desc">Reproduce un clic al pulsar teclas</string>
+    <string name="qs_autocaps">Mayúsculas automáticas</string>
+    <string name="qs_autocaps_desc">Mayúscula inicial en oraciones nuevas</string>
+    <string name="qs_open_full">Abrir la app de ajustes</string>
+
+    <string name="theme_select">Elegir tema</string>
+    <string name="theme_selected">Seleccionado</string>
+    <string name="theme_material_dark">Pizarra oscura</string>
+    <string name="theme_material_light">Luz limpia</string>
+    <string name="theme_amoled">Negro AMOLED</string>
+    <string name="theme_dynamic_dark">Material You oscuro</string>
+    <string name="theme_dynamic_light">Material You claro</string>
+    <string name="theme_nord">Escarcha nórdica</string>
+    <string name="theme_sunset">Atardecer</string>
+    <string name="theme_cyberpunk">Ciber neón</string>
+    <string name="theme_custom">Tema personalizado</string>
+
+    <string name="desc_language_switch">Cambiar teclado</string>
+    <string name="desc_caps_lock">Bloq Mayús activado</string>
+    <string name="desc_symbols">Símbolos</string>
+    <string name="desc_more_symbols">Más símbolos</string>
+    <string name="desc_letters">Letras</string>
+    <string name="desc_number_pad">Teclado numérico</string>
+    <string name="desc_otp">Código de un solo uso: %1$s</string>
+    <string name="otp_paste">OTP %1$s</string>
+    <string name="desc_incognito">Incógnito: sin sugerencias ni aprendizaje</string>
+    <string name="set_section_feedback">Sonido y vibración</string>
+
+    <string name="custom_theme_title">Creador de temas</string>
+    <string name="desc_reset">Restablecer</string>
+    <string name="action_reset">Restablecer</string>
+    <string name="custom_theme_save">Guardar y aplicar tema</string>
+    <string name="slot_title">Elegir %1$s</string>
+    <string name="slot_background">Fondo del teclado</string>
+    <string name="slot_background_desc">Superficie tras las teclas</string>
+    <string name="slot_key_bg">Fondo de teclas</string>
+    <string name="slot_key_bg_desc">Color de teclas de caracteres</string>
+    <string name="slot_key_text">Color de letras</string>
+    <string name="slot_key_text_desc">Color de caracteres y símbolos</string>
+    <string name="slot_accent_bg">Fondo de teclas de acento</string>
+    <string name="slot_accent_bg_desc">Color de Mayús, Retroceso, ?123</string>
+    <string name="slot_action_bg">Tecla de acción (Intro/Enviar)</string>
+    <string name="slot_action_bg_desc">Color del botón de acción principal</string>
+    <string name="custom_theme_contrast_warning">Advertencia: bajo contraste — el texto puede ser difícil de leer sobre su fondo</string>
+    <string name="custom_theme_discard_title">¿Descartar cambios sin guardar?</string>
+    <string name="custom_theme_discard_body">Tienes cambios de color sin guardar. ¿Los descartas y vuelves atrás, o sigues editando?</string>
+    <string name="custom_theme_discard_keep">Seguir editando</string>
+    <string name="custom_theme_discard_discard">Descartar</string>
+
+    <string name="color_hue">Tono</string>
+    <string name="color_saturation">Saturación</string>
+    <string name="color_brightness">Brillo</string>
+    <string name="color_presets">Predefinidos</string>
+    <string name="action_apply">Aplicar</string>
+
+    <string name="desc_search">Buscar</string>
+    <string name="clipboard_search_hint">Buscar copiados…</string>
+    <string name="desc_clear_search">Borrar búsqueda</string>
+    <string name="clipboard_title">Historial del portapapeles</string>
+    <string name="desc_search_clipboard">Buscar en el portapapeles</string>
+    <string name="action_clear">Borrar</string>
+    <string name="desc_paste_clip">Pegar: %1$s</string>
+    <string name="clip_pinned_prefix">Fijado • </string>
+    <string name="desc_delete_clip">Eliminar recorte</string>
+    <string name="clip_empty_search_title">Sin coincidencias</string>
+    <string name="clip_empty_search_body">Prueba otra búsqueda</string>
+    <string name="clip_empty_title_ime">Portapapeles vacío</string>
+    <string name="clip_empty_body_ime">Lo que copies aparecerá aquí y se eliminará una hora después de copiarlo. Fija un clip para conservarlo. Los códigos de un solo uso no se guardan.</string>
+    <string name="desc_pin_clip">Fijar recorte</string>
+    <string name="desc_unpin_clip">Soltar recorte</string>
+    <plurals name="clip_pin_limit">
+        <item quantity="one">Puedes fijar hasta %1$d recorte</item>
+        <item quantity="many">Puedes fijar hasta %1$d recortes</item>
+        <item quantity="other">Puedes fijar hasta %1$d recortes</item>
+    </plurals>
+
+    <string name="emoji_search_hint">Buscar emoji</string>
+    <string name="emoji_no_results">Sin emojis para «%1$s»</string>
+    <string name="emoji_recently_used">Usados recientemente</string>
+    <string name="desc_search_emojis">Buscar emojis</string>
+    <string name="desc_close_search">Cerrar búsqueda</string>
+    <string name="emoji_recent_empty">Los emojis que uses aparecerán aquí</string>
+    <string name="key_space">Espacio</string>
+    <string name="key_abc">ABC</string>
+    <string name="desc_shift">Mayús</string>
+    <string name="desc_backspace">Retroceso</string>
+    <string name="desc_enter_newline">Nueva línea</string>
+    <string name="desc_enter_search">Buscar</string>
+    <string name="desc_enter_send">Enviar</string>
+    <string name="desc_enter_go">Ir</string>
+    <string name="desc_enter_next">Siguiente</string>
+    <string name="desc_enter_done">Listo</string>
+    <string name="desc_enter_previous">Anterior</string>
+    <string name="state_shift_off">desactivado</string>
+    <string name="state_shift_on">activado</string>
+    <string name="desc_delete">Borrar</string>
+    <string name="desc_recent">Recientes</string>
+
+    <!-- Emoji category headers (mapped from the Unicode group names) -->
+    <string name="emoji_group_smileys">Sonrisas y emociones</string>
+    <string name="emoji_group_people">Personas y cuerpo</string>
+    <string name="emoji_group_animals">Animales y naturaleza</string>
+    <string name="emoji_group_food">Comida y bebida</string>
+    <string name="emoji_group_travel">Viajes y lugares</string>
+    <string name="emoji_group_activities">Actividades</string>
+    <string name="emoji_group_objects">Objetos</string>
+    <string name="emoji_group_symbols">Símbolos</string>
+    <string name="emoji_group_flags">Banderas</string>
+
+    <!-- Popular emoji search chips (localised; values/ carries the English set) -->
+    <string-array name="emoji_popular_tags">
+        <item>reír</item>
+        <item>amor</item>
+        <item>sonreír</item>
+        <item>fuego</item>
+        <item>fiesta</item>
+        <item>llorar</item>
+        <item>guay</item>
+        <item>gracias</item>
+        <item>estrella</item>
+        <item>gato</item>
+        <item>perro</item>
+        <item>comida</item>
+    </string-array>
+    <string-array name="emoji_popular_emojis">
+        <item>😂</item>
+        <item>❤️</item>
+        <item>😊</item>
+        <item>🔥</item>
+        <item>🎉</item>
+        <item>😭</item>
+        <item>😎</item>
+        <item>🙏</item>
+        <item>⭐</item>
+        <item>🐱</item>
+        <item>🐶</item>
+        <item>🍕</item>
+    </string-array>
+
+    <string name="home_try_it">Pruébalo</string>
+    <string name="home_playground">Zona de pruebas</string>
+    <string name="home_playground_hint">Toca el cuadro para abrir el teclado y luego cambia el tipo de campo o la tecla Intro para ver cómo se adapta.</string>
+    <string name="home_field_type">Tipo de campo</string>
+    <string name="home_enter_key">Tecla Intro</string>
+    <string name="home_next_field">Campo siguiente</string>
+    <string name="home_while_typing">Mientras escribes</string>
+    <string name="tip_swipe_title">Desliza para escribir</string>
+    <string name="tip_swipe_body">Desliza entre letras para escribir sin levantar el dedo.</string>
+    <string name="tip_longpress_title">Mantén para más opciones</string>
+    <string name="tip_longpress_body">Mantén una tecla para acentos, símbolos y números.</string>
+    <string name="tip_space_title">Arrastra la barra espaciadora</string>
+    <string name="tip_space_body">Desliza sobre el espacio para mover el cursor.</string>
+    <string name="tip_dictate_title">Dicta con Whisper Tiny</string>
+    <string name="tip_dictate_body">Toca el micrófono del encabezado. La transcripción es local, en inglés.</string>
+    <string name="tip_themes_title">Temas y portapapeles</string>
+    <string name="tip_themes_body">Abre el encabezado para emoji, portapapeles y ajustes.</string>
+    <string name="home_ready">Teclado listo</string>
+    <string name="home_ready_body">KeyTrace está activado y seleccionado.</string>
+    <string name="home_get_started">Primeros pasos</string>
+    <string name="home_get_started_body">Activa el teclado y luego elígelo como método de entrada.</string>
+    <string name="setup_enable_title">Activar KeyTrace</string>
+    <string name="setup_enable_action">Abrir ajustes</string>
+    <string name="setup_select_title">Elegirlo como teclado</string>
+    <string name="setup_select_action">Elegir teclado</string>
+
+    <string name="pt_text">Texto</string>
+    <string name="pt_number">Número</string>
+    <string name="pt_phone">Teléfono</string>
+    <string name="pt_decimal">Decimal</string>
+    <string name="pt_email">Correo</string>
+    <string name="pt_url">URL</string>
+    <string name="pt_password">Contraseña</string>
+    <string name="pt_pin">PIN</string>
+    <string name="pt_otp">OTP</string>
+    <string name="pt_ascii">ASCII</string>
+    <string name="pt_datetime">Fecha/hora</string>
+
+    <string name="set_section_typing">Escritura</string>
+    <string name="set_number_row">Fila de números</string>
+    <string name="set_number_row_desc">Muestra 1–0 encima de las letras</string>
+    <string name="set_glide">Escritura por deslizamiento</string>
+    <string name="set_glide_desc">Desliza por las letras para escribir palabras</string>
+    <string name="set_autocaps">Mayúsculas automáticas</string>
+    <string name="set_autocaps_desc">Mayúscula al inicio de cada frase</string>
+    <string name="set_haptic">Vibración háptica</string>
+    <string name="set_haptic_desc">Vibra al pulsar teclas y en acciones</string>
+    <string name="set_sounds">Sonidos de teclas</string>
+    <string name="set_sounds_desc">Sonido al pulsar una tecla</string>
+    <string name="set_popups">Ventanas de teclas</string>
+    <string name="set_popups_desc">Amplía cada tecla al pulsarla</string>
+    <string name="set_height">Altura del teclado</string>
+    <string name="set_height_desc">Escala vertical de teclas y paneles.</string>
+    <string name="set_key_text">Texto de teclas</string>
+    <string name="set_key_text_desc">Letras, números y símbolos de las teclas.</string>
+    <string name="set_emoji_size">Tamaño de emoji</string>
+    <string name="set_emoji_size_desc">Emoji en la cuadrícula por categorías.</string>
+    <string name="set_about">Acerca de</string>
+    <string name="set_about_version">KeyTrace %1$s</string>
+    <string name="set_about_body">Un IME en Compose con deslizamiento neuronal, portapapeles y temas. Los cambios aplican al abrir el teclado.</string>
+    <string name="set_voice">Dictado por voz</string>
+    <string name="set_voice_unsupported">Whisper Tiny no se puede cargar en este dispositivo.</string>
+    <string name="set_voice_ready">Listo. Toca el micrófono del teclado para dictar en inglés, en local.</string>
+    <string name="set_voice_intro">Reconocimiento local con Whisper Tiny (~77 MB). Nada sale del teléfono.</string>
+    <string name="set_mic_allowed">Permitido</string>
+    <string name="set_downloading">Descargando modelo %1$d%%</string>
+    <string name="set_model_title">Modelo Whisper Tiny</string>
+    <string name="set_model_installed">Instalado (~77 MB)</string>
+    <string name="size_small">Pequeño</string>
+    <string name="size_normal">Normal</string>
+    <string name="size_large">Grande</string>
+    <string name="size_huge">Enorme</string>
+    <string name="size_extra_large">Muy grande</string>
+    <string name="size_short">Bajo</string>
+    <string name="size_compact">Compacto</string>
+    <string name="size_standard">Estándar</string>
+    <string name="size_tall">Alto</string>
+    <string name="size_extra_tall">Muy alto</string>
+
+    <string name="clip_confirm_title">¿Borrar no fijados?</string>
+    <string name="clip_confirm_body">Los fijados se quedan. Lo demás se elimina del historial.</string>
+    <string name="clip_search_hint">Buscar recortes</string>
+    <string name="clip_clear_unpinned">Borrar no fijados</string>
+    <string name="action_pin">Fijar</string>
+    <string name="action_unpin">Soltar</string>
+    <string name="clip_empty_title">Nada copiado aún</string>
+    <string name="clip_empty_body">Copia texto en cualquier app y aparecerá aquí; se eliminará una hora después de copiarlo. Fija lo que quieras guardar. Los códigos de un solo uso no se guardan.</string>
+    <string name="clip_no_matches_title">Sin resultados</string>
+    <string name="clip_no_matches_body">Nada coincide con «%1$s».</string>
+    <plurals name="clips_saved">
+        <item quantity="one">%1$d guardado</item>
+        <item quantity="many">%1$d guardados</item>
+        <item quantity="other">%1$d guardados</item>
+    </plurals>
+
+    <string name="appearance_choose">Elige un aspecto para el teclado en todas partes.</string>
+    <string name="appearance_presets">Predefinidos</string>
+    <string name="appearance_custom">Personalizado</string>
+    <string name="appearance_custom_body">Elige tus colores y aplícalos</string>
+
+    <string name="pt_hint_text">QWERTY con deslizamiento y sugerencias</string>
+    <string name="pt_hint_number">Cambia al teclado numérico</string>
+    <string name="pt_hint_phone">Teclado de teléfono con símbolos</string>
+    <string name="pt_hint_decimal">Numérico con punto decimal</string>
+    <string name="pt_hint_email">QWERTY con @ y .com abajo</string>
+    <string name="pt_hint_uri">QWERTY con / y . para direcciones</string>
+    <string name="pt_hint_password">QWERTY sin sugerencias ni gestos</string>
+    <string name="pt_hint_pin">Numérico sin aprendizaje ni sugerencias</string>
+    <string name="pt_hint_otp">Campo numérico con la pista autofill oneTimeCode; el sistema puede ofrecer el código como chip de pegar</string>
+    <string name="pt_hint_ascii">Letras estándar para campos ASCII</string>
+    <string name="pt_hint_datetime">Numérico con / y :</string>
+    <string name="pt_ph_text">Escribe o desliza una palabra…</string>
+    <string name="pt_ph_number">Introduce un PIN o dígitos…</string>
+    <string name="pt_ph_phone">Introduce un teléfono…</string>
+    <string name="pt_ph_decimal">Introduce una cantidad…</string>
+    <string name="pt_ph_password">Introduce una contraseña…</string>
+    <string name="pt_ph_pin">Introduce un PIN…</string>
+    <string name="pt_ph_ascii">Texto ASCII…</string>
+
+    <string name="ime_action_enter">Intro</string>
+    <string name="ime_action_search">Buscar</string>
+    <string name="ime_action_send">Enviar</string>
+    <string name="ime_action_done">Listo</string>
+    <string name="ime_action_go">Ir</string>
+    <string name="ime_action_next">Siguiente</string>
+    <string name="ime_action_previous">Anterior</string>
+
+    <!-- Companion app hierarchy -->
+    <string name="nav_back">Atrás</string>
+    <string name="set_section_keys">Teclas</string>
+    <string name="set_size_title">Tamaño del teclado</string>
+    <string name="set_size_summary">Altura %1$d%% · Texto %2$d%% · Emoji %3$d%%</string>
+    <string name="percent">%1$d%%</string>
+    <string name="set_size_preview">Vista previa</string>
+    <string name="set_size_reset">Restablecer</string>
+    <string name="set_voice_summary_ready">Listo · inglés, en el dispositivo</string>
+    <string name="set_voice_summary_setup">Configura el micrófono y el modelo de voz</string>
+    <string name="set_voice_summary_unsupported">No disponible en este dispositivo</string>
+    <string name="set_voice_step_mic">Paso 1 · Micrófono</string>
+    <string name="set_voice_step_model">Paso 2 · Modelo de voz</string>
+    <string name="set_model_delete">Eliminar modelo</string>
+    <string name="setup_enable_desc">Actívalo en los ajustes de teclado de Android.</string>
+    <string name="setup_select_desc">Elige KeyTrace en el selector del sistema.</string>
+    <string name="setup_step_done">Hecho</string>
+    <string name="setup_step_todo">Pendiente</string>
+    <string name="appearance_custom_open">Crea tu propio tema</string>
+    <string name="clip_section_pinned">Fijados</string>
+    <string name="clip_section_recent">Recientes</string>
+    <string name="color_hex">Color hex</string>
+    <string name="color_current">Actual</string>
+    <string name="color_new">Nuevo</string>
+    <string name="swatch_selected">%1$s, seleccionado</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ backup rules. The clipboard history can contain passwords,
+  OTPs and other secrets the user copied; it must never leave the device
+  through cloud or device-to-device migration.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="clipboard_history.json" />
+        <exclude domain="file" path="clipboard_history.json.tmp" />
+        <exclude domain="file" path="clipboard_history.json.corrupt" />
+        <!-- Atomic-write temp files (random names) and quarantined corrupt
+             history live under filesDir/tmp/ and filesDir/*.corrupt; the
+             clipboard content itself must never reach a backup. -->
+        <exclude domain="file" path="tmp/" />
+        <exclude domain="file" path="swipe_user_words.txt" />
+        <exclude domain="file" path="swipe_user_words.txt.tmp" />
+        <exclude domain="file" path="swipe_user_casing.txt" />
+        <exclude domain="file" path="swipe_user_casing.txt.tmp" />
+        <exclude domain="file" path="next_words_user.txt" />
+        <exclude domain="file" path="next_words_user.txt.tmp" />
+        <!-- ~77 MB, re-downloadable; exceeds the 25 MB cloud quota. -->
+        <exclude domain="file" path="models/" />
+        <!-- This install's mic-permission history, not a preference: restored
+             on a new phone it could open voice setup on "Open app settings". -->
+        <exclude domain="sharedpref" path="voice_setup_prefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="clipboard_history.json" />
+        <exclude domain="file" path="clipboard_history.json.tmp" />
+        <exclude domain="file" path="clipboard_history.json.corrupt" />
+        <exclude domain="file" path="tmp/" />
+        <exclude domain="file" path="swipe_user_words.txt" />
+        <exclude domain="file" path="swipe_user_words.txt.tmp" />
+        <exclude domain="file" path="swipe_user_casing.txt" />
+        <exclude domain="file" path="swipe_user_casing.txt.tmp" />
+        <exclude domain="file" path="next_words_user.txt" />
+        <exclude domain="file" path="next_words_user.txt.tmp" />
+        <exclude domain="file" path="models/" />
+        <!-- Same reason as in cloud-backup. -->
+        <exclude domain="sharedpref" path="voice_setup_prefs.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,332 @@
+# Spanish emoji keywords for locale-aware search.
+# Format: keyword<TAB>emoji
+# Hearts
+corazón	❤️
+amor	❤️
+amor eterno	💕
+corazón roto	💔
+corazón dorado	💛
+corazón verde	💚
+corazón azul	💙
+corazón morado	💜
+corazón blanco	🤍
+corazón marrón	🤎
+latido	💓
+latido del corazón	💓
+latidos	💓
+amor de pareja	💑
+beso	😘
+besos	😘
+besando	😗
+abrazo	🤗
+abrazos	🤗
+abrazo de oso	🫂
+# Faces / expresiones
+sonrisa	😊
+sonreír	😊
+sonrisa amplia	😄
+risa	😂
+reír	😂
+carcajada	🤣
+risa fuerte	🤣
+guiño	😉
+guiño	😜
+cara graciosa	😜
+cara de payaso	🤡
+cara de enojo	😠
+enojado	😠
+furioso	😡
+cara de miedo	😨
+asustado	😨
+sorpresa	😲
+sorprendido	😲
+cara de llanto	😭
+llorar	😭
+llanto	😭
+cara de sueño	😴
+dormido	😴
+dormir	😴
+cara de dinero	🤑
+cara de beso	😘
+cara enamorada	😍
+enamorado	😍
+cara de estrella	🤩
+estrellado	🤩
+cara de pensamiento	🤔
+pensando	🤔
+cara de vergüenza	😳
+avergonzado	😳
+cara de aburrimiento	😐
+aburrido	😐
+cara de cansancio	😩
+cansado	😩
+cara de enfermedad	🤒
+enfermo	🤒
+cara de máscara	😷
+máscara	😷
+cara de diablo	😈
+diablo	😈
+cara de ángel	😇
+ángel	😇
+cara de fantasma	👻
+fantasma	👻
+cara de calavera	💀
+calavera	💀
+cara de payaso	🤡
+# Hands / gestos
+mano	✋
+manos	👏
+aplausos	👏
+aplaudir	👏
+saludo	👋
+olá	👋
+hola	👋
+adiós	👋
+chau	👋
+mano derecha	👋
+mano izquierda	👌
+ok	👌
+pulgar arriba	👍
+me gusta	👍
+pulgar abajo	👎
+no me gusta	👎
+puño	✊
+puño arriba	✊
+victoria	✌️
+paz	✌️
+dedo medio	🖕
+rezando	🙏
+orando	🙏
+por favor	🙏
+gracias	🙏
+abrazo de grupo	🫂
+# Animals / animales
+gato	🐱
+gato cara	🐱
+gatito	🐱
+perro	🐶
+perrito	🐶
+perro cara	🐶
+cachorro	🐶
+perro guía	🦮
+perro policía	🐕‍🦺
+conejo	🐰
+conejo cara	🐰
+ratón	🐭
+ratón cara	🐭
+hámster	🐹
+conejo de indias	🐹
+oso	🐻
+oso cara	🐻
+oso panda	🐼
+panda	🐼
+león	🦁
+tigre	🐯
+tigre cara	🐯
+elefante	🐘
+mono	🐵
+mono cara	🐵
+pollo	🐔
+pollo cara	🐔
+pingüino	🐧
+rana	🐸
+sapo	🐸
+pez	🐟
+pez tropical	🐠
+pez espada	🐬
+delfín	🐬
+ballena	🐳
+tiburón	🦈
+tortuga	🐢
+serpiente	🐍
+dragón	🐉
+unicornio	🦄
+abeja	🐝
+abeja miel	🐝
+mariposa	🦋
+araña	🕷️
+arañá	🕷️
+caracol	🐌
+# Food / comida
+comida	🍔
+hamburguesa	🍔
+pizza	🍕
+taco	🌮
+tacos	🌮
+burrito	🌯
+paella	🥘
+tortilla	🥘
+ensalada	🥗
+fruta	🍎
+manzana	🍎
+banana	🍌
+plátano	🍌
+naranja	🍊
+frutilla	🍓
+fresa	🍓
+sandía	🍉
+melón	🍈
+cereza	🍒
+uva	🍇
+piña	🍍
+aguacate	🥑
+palta	🥑
+zanahoria	🥕
+maíz	🌽
+papa	🥔
+patata	🥔
+pan	🍞
+pan dulce	🥐
+croissant	🥐
+pastel	🍰
+tarta	🍰
+torta	🍰
+pastelito	🧁
+chocolate	🍫
+caramelo	🍬
+chuchería	🍬
+golosina	🍬
+helado	🍦
+glaseado	🍨
+pastel de helado	🍨
+cerveza	🍺
+vino	🍷
+vino tinto	🍷
+copa	🥂
+champán	🥂
+café	☕
+té	🍵
+agua	💧
+botella	🚰
+leche	🥛
+# Party / fiesta
+fiesta	🎉
+celebración	🎊
+cumpleaños	🎂
+regalo	🎁
+balón	🎈
+globo	🎈
+confeti	🎊
+piñata	🎊
+estrella	⭐
+estrella brillante	✨
+brillo	✨
+bengala	🎆
+fuegos artificiales	🎆
+fuegos	🎆
+disco	💃
+baile	💃
+bailando	💃
+música	🎵
+canción	🎶
+músico	🎤
+micrófono	🎤
+# Fire / fuego
+fuego	🔥
+llama	🔥
+quemar	🔥
+caliente	🔥
+picante	🌶️
+chile	🌶️
+guindilla	🌶️
+# Colloquial / guay (cool, great)
+guay	😎
+estupendo	😎
+chulo	😎
+genial	😎
+guay	✨
+
+# Flags of Spanish-speaking countries
+españa	🇪🇸
+español	🇪🇸
+bandera de españa	🇪🇸
+méxico	🇲🇽
+bandera de méxico	🇲🇽
+mexico	🇲🇽
+argentina	🇦🇷
+bandera de argentina	🇦🇷
+colombia	🇨🇴
+bandera de colombia	🇨🇴
+chile	🇨🇱
+bandera de chile	🇨🇱
+perú	🇵🇪
+peru	🇵🇪
+bandera de perú	🇵🇪
+venezuela	🇻🇪
+bandera de venezuela	🇻🇪
+ecuador	🇪🇨
+bandera de ecuador	🇪🇨
+guatemala	🇬🇹
+bandera de guatemala	🇬🇹
+cuba	🇨🇺
+bandera de cuba	🇨🇺
+bolivia	🇧🇴
+bandera de bolivia	🇧🇴
+paraguay	🇵🇾
+bandera de paraguay	🇵🇾
+uruguay	🇺🇾
+bandera de uruguay	🇺🇾
+costa rica	🇨🇷
+bandera de costa rica	🇨🇷
+panamá	🇵🇦
+panama	🇵🇦
+bandera de panamá	🇵🇦
+república dominicana	🇩🇴
+republica dominicana	🇩🇴
+bandera de república dominicana	🇩🇴
+honduras	🇭🇳
+bandera de honduras	🇭🇳
+el salvador	🇸🇻
+elsalvador	🇸🇻
+bandera de el salvador	🇸🇻
+nicaragua	🇳🇮
+bandera de nicaragua	🇳🇮
+paraguay	🇵🇾
+# Misc common
+coche	🚗
+carro	🚗
+automóvil	🚗
+casa	🏠
+hogar	🏠
+trabajo	💼
+oficina	🏢
+escuela	🏫
+colegio	🏫
+universidad	🎓
+libro	📖
+libros	📚
+música	🎶
+teléfono	📱
+móvil	📱
+celular	📱
+cámara	📷
+foto	📸
+fotografía	📸
+video	🎥
+computadora	💻
+ordenador	💻
+laptop	💻
+sol	☀️
+luna	🌙
+estrella	⭐
+nube	☁️
+lluvia	🌧️
+nieve	❄️
+flor	🌹
+rosa	🌹
+árbol	🌳
+montaña	⛰️
+playa	🏖️
+mar	🌊
+océano	🌊
+isla	🏝️
+ciudad	🏙️
+paisaje nocturno	🌃
+viaje	✈️
+viajar	✈️
+avión	✈️
+barco	🚢
+navío	🚢
+cohete	🚀
+bicicleta	🚲
+moto	🏍️
