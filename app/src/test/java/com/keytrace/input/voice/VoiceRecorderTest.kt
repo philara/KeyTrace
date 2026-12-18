@@ -11,7 +11,7 @@ import java.io.File
 import java.nio.file.Files
 
 /**
- * D5: the recorder has to tell speech from room noise, otherwise Whisper
+ * D5: the recorder has to tell speech from room noise, otherwise the speech model
  * invents a sentence over silence and types it. H-1: it must not reject
  * ordinary speech because the clip around it is quiet.
  */

@@ -106,7 +106,7 @@ android {
 
         val hint = "Recover it from your password manager, or mint a new one with " +
             "keytool -genkeypair -keystore app/release.keystore -storetype PKCS12 " +
-            "-alias composekeyboard -keyalg RSA -keysize 4096 -validity 10000"
+            "-alias keytrace -keyalg RSA -keysize 4096 -validity 10000"
 
         when {
             keystorePropsFile == null && allowUnsignedRelease ->
@@ -149,18 +149,10 @@ android {
         }
     }
 
-    // Single universal APK.
-    //
-    // ABI splits were removed deliberately. whisper-android ships arm64-v8a
-    // only, so armeabi-v7a/x86/x86_64 splits came out byte-identical
-    // (~4.3 MB, one shared native library per ABI) — three redundant artifacts
-    // for zero benefit.
-    // Worse, AGP 8's variant API offers no per-ABI versionCode override, so
-    // every split shipped versionCode=3 and Play rejects multi-APK releases
-    // with duplicate version codes ("Play handles ordering server-side" is
-    // not true; distinct versionCodes are a hard requirement). If splits ever
-    // return they need distinct versionCodes via the androidComponents
-    // versionCode-override API, plus a universal fallback with the lowest code.
+    // One APK per ABI: every device downloads only its own native code
+    // (ONNX Runtime is most of the APK size). Distinct version codes are
+    // assigned in the androidComponents block below; arm64-v8a gets the
+    // highest code so capable devices prefer it.
     splits {
         abi {
             isEnable = true

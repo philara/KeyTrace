@@ -20,8 +20,6 @@
 -keep enum com.keytrace.** { *; }
 -keep class com.keytrace.data.** { *; }
 
-# whisper-android-1.0.0.aar). The library also ships consumer rules keeping
-# WhisperJNI + native methods, so this is belt-and-braces.
 
 # EmojiCompat.init(Context) is invoked reflectively by EmojiCatalog.maybeInitEmojiCompat.
 # emoji2 ships no consumer rules, so R8 may strip or rename it in a release build;

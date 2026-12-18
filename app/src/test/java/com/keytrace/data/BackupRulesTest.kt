@@ -2,7 +2,7 @@ package com.keytrace.data
 
 import android.content.Context
 import android.content.ContextWrapper
-import com.keytrace.input.voice.WhisperModelStore
+import com.keytrace.input.voice.SpeechModelStore
 import com.keytrace.ui.app.MicPermissionRecord
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -15,10 +15,10 @@ import javax.xml.parsers.SAXParserFactory
  * Cross-checks the backup exclusion XMLs against the storage paths the code
  * actually persists, so renaming a filename in code can never silently stop
  * excluding the clipboard history (which may hold copied secrets), the learned
- * words, the learned next-word pairs or the ~77 MB Whisper model from backups.
+ * words, the learned next-word pairs or the speech model from backups.
  *
  * The expected values are derived from the code, not copied from the XML:
- * [WhisperModelStore.FILE_NAME] and [WhisperModelStore.MODELS_DIR] are const
+ * [SpeechModelStore.MODEL_DIR_NAME] and [SpeechModelStore.MODELS_DIR] are const
  * vals and are referenced directly; [ClipboardHistoryManager]'s history file
  * name is read off a live instance's private `historyFile` field;
  * [SwipeDictionary]'s `USER_FILE` is its private const companion field. The
@@ -69,7 +69,7 @@ class BackupRulesTest {
     /**
      * Paths the code persists, as the XMLs must exclude them: the two
      * persisted files plus their [ClipboardHistoryManager.writeAtomically]
-     * temp files, and the models/ directory that subsumes the Whisper model,
+     * temp files, and the models/ directory that subsumes the speech model,
      * its `.tmp` and its `.sha256` marker.
      */
     private val expectedExcludedPaths: Set<String>
@@ -84,17 +84,16 @@ class BackupRulesTest {
             userCasingFileName + ".tmp",
             NextWordPredictor.USER_FILE,
             NextWordPredictor.USER_FILE + ".tmp",
-            WhisperModelStore.MODELS_DIR + "/",
+            SpeechModelStore.MODELS_DIR + "/",
         )
 
-    /** WhisperModelStore writes that the models/ directory rule must cover. */
+    /** SpeechModelStore writes that the models/ directory rule must cover. */
     private val modelStoreWrites: List<String>
         get() = listOf(
-            WhisperModelStore.MODELS_DIR + "/" + WhisperModelStore.FILE_NAME,
-            // download() writes "$FILE_NAME.tmp" next to the target, then renames.
-            WhisperModelStore.MODELS_DIR + "/" + WhisperModelStore.FILE_NAME + ".tmp",
-            // verifiedMarker() writes "$FILE_NAME.sha256" next to the model.
-            WhisperModelStore.MODELS_DIR + "/" + WhisperModelStore.FILE_NAME + ".sha256",
+            // importModel() copies the picked files under the model dir.
+            SpeechModelStore.MODELS_DIR + "/" + SpeechModelStore.MODEL_DIR_NAME + "/" + SpeechModelStore.ENCODER_FILE,
+            SpeechModelStore.MODELS_DIR + "/" + SpeechModelStore.MODEL_DIR_NAME + "/" + SpeechModelStore.DECODER_FILE,
+            SpeechModelStore.MODELS_DIR + "/" + SpeechModelStore.MODEL_DIR_NAME + "/" + SpeechModelStore.TOKENS_FILE,
         )
 
     /** Every path a rule may legitimately name: the expected ones plus the model files. */

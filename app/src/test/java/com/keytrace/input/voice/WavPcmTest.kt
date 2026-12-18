@@ -30,20 +30,4 @@ class WavPcmTest {
         assertEquals(samples.size * 2, buffer.int)
     }
 
-    @Test
-    fun modelFile_isInvalidUntilLargeEnough() {
-        val dir = createTempDirectory("whisper-model").toFile()
-        val missing = File(dir, "missing.bin")
-        assertFalse(WhisperModelStore.isValid(missing))
-
-        val tiny = File(dir, "tiny.bin")
-        tiny.writeBytes(ByteArray(1024))
-        assertFalse(WhisperModelStore.isValid(tiny))
-    }
-
-    @Test
-    fun downloadUrl_pointsAtOfficialTinyEn() {
-        assertTrue(WhisperModelStore.DOWNLOAD_URL.contains("ggml-tiny.en.bin"))
-        assertEquals("ggml-tiny.en.bin", WhisperModelStore.FILE_NAME)
-    }
 }

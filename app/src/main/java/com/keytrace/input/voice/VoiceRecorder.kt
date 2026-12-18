@@ -35,7 +35,7 @@ internal interface RecorderSession {
 
 /**
  * If the loudest 100 ms of a clip stays below this RMS (about −55 dBFS on
- * 16-bit PCM), the clip is room noise, not speech. Whisper invents a sentence
+ * 16-bit PCM), the clip is room noise, not speech. The speech model can invent a sentence
  * over silence, so typos become real words in the user's field.
  *
  * Measured on the loudest window, not the whole clip: a clip is mostly the
