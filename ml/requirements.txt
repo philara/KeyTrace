@@ -7,6 +7,6 @@ numpy==2.5.2
 orjson==3.12.0
 huggingface_hub==1.28.0
 tqdm==4.70.0
-optuna==4.9.0  # tools/tune_scoring.py
+optuna==5.1.0  # tools/tune_scoring.py
 pytest==9.1.1
 ruff==0.17.0
