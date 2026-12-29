@@ -638,6 +638,18 @@ class ComposeInputMethodService : InputMethodService(),
         // in between, the word belongs to a field that no longer has focus.
         if (!inputViewVisible) return
         val ic = currentInputConnection ?: return
+        // The pronoun again: a lone typed "i" before a gesture reads "I ...",
+        // so it is capitalized before the gesture's separating space goes in.
+        if (currentWord == "i" && currentWordTypedHere &&
+            shouldLearnFromField(currentInputEditorInfo) && textBeforeCaretIs(ic, "i")
+        ) {
+            ic.beginBatchEdit()
+            ic.deleteSurroundingText(1, 0)
+            ic.commitText("I", 1)
+            ic.endBatchEdit()
+            selection.onDeleteBefore(1)
+            selection.onCommitText(1)
+        }
         // A word read back from the editor that the caret sits at the end of
         // (after a swiped word was taken back, or a caret move) is the word
         // this one follows (R1T-2).
@@ -880,6 +892,8 @@ class ComposeInputMethodService : InputMethodService(),
         cursorStepsPending = 0
         val isPunctuation = text.length == 1 && text[0] in ".,!?:;)]}\"'-"
         val isSpace = text == " "
+        val restoreBoundary = restoreWordBoundary
+        restoreWordBoundary = false
 
         // Closing punctuation goes onto the word, not onto the space this
         // keyboard added after it: "hello ." becomes "hello." (A5). Quotes are
@@ -923,6 +937,18 @@ class ComposeInputMethodService : InputMethodService(),
             }
         }
 
+        if (restoreBoundary && !isPunctuation && !isSpace) {
+            val before = ic.getTextBeforeCursor(OPENS_A_WORD_LOOKBACK, 0)
+            if (!before.isNullOrEmpty() && !opensAWord(before)) {
+                ic.beginBatchEdit()
+                ic.commitText(" $text", 1)
+                ic.endBatchEdit()
+                selection.onCommitText(text.length + 1)
+                trackInput(text)
+                return
+            }
+        }
+
         ic.commitText(text, 1)
         selection.onCommitText(text.length)
         trackInput(text)
@@ -933,6 +959,7 @@ class ComposeInputMethodService : InputMethodService(),
         // must not land after it was hidden (S-taps-after-hide).
         if (!inputViewVisible) return
         dismissUndo()
+        restoreWordBoundary = false
         finishCurrentWord()
         previousWord = null
         lastSwipeCommit = null
@@ -941,11 +968,20 @@ class ComposeInputMethodService : InputMethodService(),
         handleEditorAction(actionId)
     }
 
+    /**
+     * A whole swiped word was just deleted back across its separating space:
+     * the next typed text starts a fresh word (leading space) instead of
+     * gluing onto the word before the caret. One-shot; consumed by the next
+     * text commit and cleared by any other edit.
+     */
+    private var restoreWordBoundary = false
+
     internal fun handleDelete() {
         // Only the visible keyboard edits; a tap parked behind a decode
         // must not land after it was hidden (S-taps-after-hide).
         if (!inputViewVisible) return
         dismissUndo()
+        restoreWordBoundary = false
         val ic = currentInputConnection ?: return
         val swipe = lastSwipeCommit
         lastSwipeCommit = null
@@ -965,8 +1001,10 @@ class ComposeInputMethodService : InputMethodService(),
                 // the pair and predict from the word before it again.
                 unlearnPair(swipe.previous, swipe.word)
                 // The caret is back at the end of the word before the swiped
-                // one, so typing on continues that word rather than starting a
-                // new one glued to it (T1).
+                // one. The deleted word separated two words, and deleting a
+                // whole swiped word means re-entering it, so the next typed
+                // text starts a fresh word instead of gluing on (T1 revisit).
+                if (committed.startsWith(" ")) restoreWordBoundary = true
                 syncWordFromEditor()
                 return
             }
@@ -1209,6 +1247,22 @@ class ComposeInputMethodService : InputMethodService(),
             }
             currentWord += text
             return
+        }
+        // The standalone English pronoun: "i" finalized by a space is
+        // capitalized in the editor, and finishCurrentWord below learns the
+        // display form "I". Only in fields where the keyboard also learns,
+        // so passwords and incognito fields keep the user's exact text.
+        if (text == " " && currentWord == "i" && shouldLearnFromField(currentInputEditorInfo)) {
+            val ic = currentInputConnection
+            if (ic != null && textBeforeCaretIs(ic, "i ")) {
+                ic.beginBatchEdit()
+                ic.deleteSurroundingText(2, 0)
+                ic.commitText("I ", 1)
+                ic.endBatchEdit()
+                selection.onDeleteBefore(2)
+                selection.onCommitText(2)
+                currentWord = "I"
+            }
         }
         val finished = finishCurrentWord()
         previousWord = if (text == " ") finished ?: previousWord else null

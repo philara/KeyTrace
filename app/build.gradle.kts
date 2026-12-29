@@ -18,8 +18,8 @@ android {
         applicationId = "com.keytrace"
         minSdk = 24
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.0.0"
+        versionCode = 9
+        versionName = "1.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

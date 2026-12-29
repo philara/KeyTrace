@@ -397,4 +397,7 @@
     <string name="voice_import_body">Download the Parakeet model files (encoder, decoder, joiner, tokens), then select them here. KeyTrace itself downloads nothing; the files stay on this phone.</string>
     <string name="voice_import_action">Choose model files</string>
     <string name="set_model_title">Speech model</string>
+    <string name="dictation_service_label">KeyTrace (Parakeet, on-device)</string>
+    <string name="dictation_listening">Listening…</string>
+    <string name="dictation_stop">Stop</string>
 </resources>

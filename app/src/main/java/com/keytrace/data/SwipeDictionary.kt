@@ -392,6 +392,75 @@ class SwipeDictionary internal constructor(
     }
 
     /**
+     * Near-match corrections for a word the dictionary does not know: the
+     * closest candidates by Damerau-Levenshtein distance (substitution,
+     * insertion, deletion, adjacent transposition), in word-frequency order
+     * — the bucket is score-sorted, so the scan stops at [maxCount] matches.
+     *
+     * Called only when [getCompletions] found nothing, so the strip keeps its
+     * prefix-driven behaviour wherever the prefix is plausible. An exact
+     * dictionary word gets no corrections, and prefixes under four letters
+     * are too short to judge.
+     */
+    fun getCorrections(rawPrefix: String, maxCount: Int = 3): List<String> {
+        if (!isLoaded) return emptyList()
+        val prefix = rawPrefix.lowercase()
+        if (prefix.length < 4 || prefix[0] !in 'a'..'z') return emptyList()
+        // An exact word needs no correction; its completions fill the strip.
+        if (scoreOf(prefix) > 0) return emptyList()
+        val maxDistance = if (prefix.length >= 7) 2 else 1
+        val bucket = bucket(prefix[0] - 'a')
+        val results = ArrayList<String>(maxCount)
+        for (entry in bucket) {
+            if (results.size >= maxCount) break
+            val candidate = entry.word
+            if (candidate.length < prefix.length - maxDistance ||
+                candidate.length > prefix.length + maxDistance
+            ) {
+                continue
+            }
+            if (damerauWithin(candidate, prefix, maxDistance)) {
+                results.add(displayCased(candidate, rawPrefix))
+            }
+        }
+        return results
+    }
+
+    /**
+     * True when [candidate] and [typed] sit within [maxDistance] edits.
+     * Two-row optimal-string-alignment DP with an early abandon: a row whose
+     * minimum already exceeds the bound can only grow, so scanning a whole
+     * letter bucket stays cheap.
+     */
+    private fun damerauWithin(candidate: String, typed: String, maxDistance: Int): Boolean {
+        val m = candidate.length
+        val n = typed.length
+        var prevPrev = IntArray(n + 1)
+        var prev = IntArray(n + 1) { it }
+        var current = IntArray(n + 1)
+        for (i in 1..m) {
+            current[0] = i
+            var rowMin = i
+            val ci = candidate[i - 1]
+            for (j in 1..n) {
+                val cost = if (ci == typed[j - 1]) 0 else 1
+                var v = minOf(prev[j] + 1, current[j - 1] + 1, prev[j - 1] + cost)
+                if (i > 1 && j > 1 && ci == typed[j - 2] && candidate[i - 2] == typed[j - 1]) {
+                    v = minOf(v, prevPrev[j - 2] + 1)
+                }
+                current[j] = v
+                if (v < rowMin) rowMin = v
+            }
+            if (rowMin > maxDistance) return false
+            val recycle = prevPrev
+            prevPrev = prev
+            prev = current
+            current = recycle
+        }
+        return prev[n] <= maxDistance
+    }
+
+    /**
      * The word's preferred display casing ("i'm" -> "I'm", learned names as the
      * user typed them), honoring the shift state implied by [rawPrefix]: an
      * all-uppercase prefix uppercases the word, a capitalised prefix

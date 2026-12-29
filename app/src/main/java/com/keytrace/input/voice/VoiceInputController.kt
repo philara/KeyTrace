@@ -70,7 +70,7 @@ internal class VoiceDeps(
             val store = SpeechModelStore.getInstance(context)
             return VoiceDeps(
                 store = store,
-                engine = SherpaOnnxEngine(store.modelDir()),
+                engine = SpeechEngineProvider.get(context),
                 newRecorder = { VoiceRecorder(context.cacheDir) },
                 audioFocus = VoiceAudioFocus(context)
             )

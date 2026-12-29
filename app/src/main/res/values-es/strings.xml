@@ -375,4 +375,7 @@
     <string name="voice_import_body">Descarga los archivos del modelo Parakeet (encoder, decoder, joiner, tokens) y selecciónalos aquí. KeyTrace no descarga nada; los archivos se quedan en este teléfono.</string>
     <string name="voice_import_action">Elegir archivos del modelo</string>
     <string name="set_model_title">Modelo de voz</string>
+    <string name="dictation_service_label">KeyTrace (Parakeet, en el dispositivo)</string>
+    <string name="dictation_listening">Escuchando…</string>
+    <string name="dictation_stop">Detener</string>
 </resources>

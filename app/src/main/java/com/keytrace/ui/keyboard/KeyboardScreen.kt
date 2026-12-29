@@ -266,8 +266,16 @@ fun KeyboardScreen(
                 previousWord = previousWord,
                 allowsSuggestions = fieldAllowsSuggestions,
                 completions = { prefix ->
-                    swipeDictionary.getCompletions(prefix, maxCount = 4) +
-                        EmojiSuggestions.emojisFor(prefix, maxCount = 2)
+                    val words = swipeDictionary.getCompletions(prefix, maxCount = 4)
+                    // No dictionary word continues this prefix: it is likely a
+                    // typo, so offer near matches ("compromize" -> "compromise").
+                    // Tapping one replaces the word via commitSuggestion.
+                    val corrections = if (words.isEmpty()) {
+                        swipeDictionary.getCorrections(prefix, maxCount = 3)
+                    } else {
+                        emptyList()
+                    }
+                    words + corrections + EmojiSuggestions.emojisFor(prefix, maxCount = 2)
                 },
                 predictions = { previous ->
                     predictNextWords(previous) + EmojiSuggestions.emojisFor(previous, maxCount = 2)
