@@ -89,7 +89,7 @@ def test_beam_constants_match_the_app():
 
     from swipe import beam
 
-    kt = (ML_ROOT.parent / "app" / "src" / "main" / "java" / "com" / "keytrace" / "input" / "swipe"
+    kt = (ML_ROOT.parent / "app" / "src" / "main" / "java" / "org" / "philara" / "keytrace" / "input" / "swipe"
           / "SwipeConstants.kt").read_text(encoding="utf-8")
     kotlin = {m[1]: float(m[2]) for m in
               re.finditer(r"const val (\w+) = (-?[\d.]+)f?\b", kt)}

@@ -9,17 +9,17 @@ plugins {
 }
 
 android {
-    namespace = "com.keytrace"
+    namespace = "org.philara.keytrace"
     // Current AndroidX (Compose 1.12, core 1.19) requires compiling against 37.
     // Runtime behaviour follows targetSdk, not this.
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.keytrace"
+        applicationId = "org.philara.keytrace"
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.1.1"
+        versionCode = 10
+        versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

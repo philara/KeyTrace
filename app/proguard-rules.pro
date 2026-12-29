@@ -1,8 +1,8 @@
 # Compose Keyboard ProGuard Rules
 
 # Keep Android component entry points declared in AndroidManifest.xml
--keep class com.keytrace.service.ComposeInputMethodService { *; }
--keep class com.keytrace.MainActivity { *; }
+-keep class org.philara.keytrace.service.ComposeInputMethodService { *; }
+-keep class org.philara.keytrace.MainActivity { *; }
 
 # Keep Parcelable implementations
 -keep class * implements android.os.Parcelable {
@@ -17,8 +17,8 @@
 }
 
 # Keep project data models and enums
--keep enum com.keytrace.** { *; }
--keep class com.keytrace.data.** { *; }
+-keep enum org.philara.keytrace.** { *; }
+-keep class org.philara.keytrace.data.** { *; }
 
 
 # EmojiCompat.init(Context) is invoked reflectively by EmojiCatalog.maybeInitEmojiCompat.

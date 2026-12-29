@@ -400,4 +400,6 @@
     <string name="dictation_service_label">KeyTrace (Parakeet, on-device)</string>
     <string name="dictation_listening">Listening…</string>
     <string name="dictation_stop">Stop</string>
+    <string name="qs_autocorrect">Autocorrect</string>
+    <string name="qs_autocorrect_desc">Replace an unknown word with the closest match when you press space. Backspace restores what you typed.</string>
 </resources>

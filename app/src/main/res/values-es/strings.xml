@@ -378,4 +378,6 @@
     <string name="dictation_service_label">KeyTrace (Parakeet, en el dispositivo)</string>
     <string name="dictation_listening">Escuchando…</string>
     <string name="dictation_stop">Detener</string>
+    <string name="qs_autocorrect">Autocorrección</string>
+    <string name="qs_autocorrect_desc">Reemplaza una palabra desconocida por la más parecida al pulsar espacio. Retroceso restaura lo escrito.</string>
 </resources>
